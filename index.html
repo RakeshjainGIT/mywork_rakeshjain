@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rakesh Jain | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#0b0f1a;
+      color:#ffffff;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:radial-gradient(circle,#00fff2 0%,transparent 70%);
+      top:-200px;
+      left:-150px;
+      opacity:0.15;
+      z-index:-1;
+      animation:float1 8s infinite alternate;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:400px;
+      height:400px;
+      background:radial-gradient(circle,#ff00ea 0%,transparent 70%);
+      bottom:-150px;
+      right:-100px;
+      opacity:0.15;
+      z-index:-1;
+      animation:float2 10s infinite alternate;
+    }
+
+    @keyframes float1{
+      from{transform:translateY(0px) translateX(0px);}
+      to{transform:translateY(50px) translateX(40px);}
+    }
+
+    @keyframes float2{
+      from{transform:translateY(0px) translateX(0px);}
+      to{transform:translateY(-40px) translateX(-50px);}
+    }
+
+    nav{
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 10%;
+      position:fixed;
+      top:0;
+      backdrop-filter:blur(10px);
+      background:rgba(0,0,0,0.3);
+      z-index:1000;
+      border-bottom:1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+      color:#00fff2;
+      letter-spacing:1px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:25px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav ul li a:hover{
+      color:#00fff2;
+    }
+
+    section{
+      min-height:100vh;
+      padding:120px 10% 80px;
+    }
+
+    .hero{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:40px;
+    }
+
+    .hero-text{
+      flex:1;
+      animation:fadeUp 1.2s ease;
+    }
+
+    .hero-text h1{
+      font-size:60px;
+      line-height:1.2;
+      margin-bottom:15px;
+    }
+
+    .hero-text h1 span{
+      color:#00fff2;
+      text-shadow:0 0 15px #00fff2;
+    }
+
+    .hero-text h2{
+      font-size:28px;
+      color:#cfcfcf;
+      margin-bottom:20px;
+      font-weight:400;
+    }
+
+    .hero-text p{
+      line-height:1.8;
+      color:#d0d0d0;
+      max-width:700px;
+      margin-bottom:30px;
+    }
+
+    .btns{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:14px 28px;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.4s;
+      border:2px solid #00fff2;
+    }
+
+    .primary{
+      background:#00fff2;
+      color:#000;
+      box-shadow:0 0 20px rgba(0,255,242,0.5);
+    }
+
+    .secondary{
+      color:#00fff2;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.03);
+    }
+
+    .hero-card{
+      flex:1;
+      min-width:300px;
+      display:flex;
+      justify-content:center;
+      animation:zoomIn 1.2s ease;
+    }
+
+    .profile-box{
+      width:350px;
+      height:350px;
+      border-radius:30px;
+      background:linear-gradient(145deg,#111827,#0f172a);
+      border:2px solid rgba(0,255,242,0.3);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 0 40px rgba(0,255,242,0.15);
+    }
+
+    .profile-box::before{
+      content:'';
+      position:absolute;
+      width:200px;
+      height:200px;
+      background:linear-gradient(#00fff2,#ff00ea);
+      animation:rotate 6s linear infinite;
+    }
+
+    .profile-box::after{
+      content:'';
+      position:absolute;
+      inset:5px;
+      background:#0b0f1a;
+      border-radius:25px;
+    }
+
+    .profile-content{
+      position:relative;
+      z-index:10;
+      text-align:center;
+      padding:20px;
+    }
+
+    .profile-content h3{
+      font-size:32px;
+      color:#00fff2;
+      margin-bottom:10px;
+    }
+
+    .profile-content p{
+      color:#d0d0d0;
+      line-height:1.8;
+    }
+
+    @keyframes rotate{
+      from{transform:rotate(0deg);}
+      to{transform:rotate(360deg);}
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(50px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes zoomIn{
+      from{
+        opacity:0;
+        transform:scale(0.7);
+      }
+      to{
+        opacity:1;
+        transform:scale(1);
+      }
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      color:#00fff2;
+      margin-bottom:15px;
+    }
+
+    .section-title p{
+      color:#cfcfcf;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:25px;
+      padding:35px 25px;
+      transition:0.5s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      width:100%;
+      height:5px;
+      top:0;
+      left:0;
+      background:linear-gradient(90deg,#00fff2,#ff00ea);
+    }
+
+    .card:hover{
+      transform:translateY(-12px);
+      box-shadow:0 0 30px rgba(0,255,242,0.2);
+    }
+
+    .card h3{
+      font-size:24px;
+      margin-bottom:15px;
+      color:#00fff2;
+    }
+
+    .card p{
+      line-height:1.8;
+      color:#d5d5d5;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .stat-box{
+      background:linear-gradient(145deg,#111827,#0f172a);
+      padding:40px 20px;
+      border-radius:25px;
+      text-align:center;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.4s;
+    }
+
+    .stat-box:hover{
+      transform:scale(1.05);
+      box-shadow:0 0 25px rgba(255,0,234,0.2);
+    }
+
+    .stat-box h3{
+      font-size:48px;
+      color:#ff00ea;
+      margin-bottom:10px;
+    }
+
+    .stat-box p{
+      color:#d5d5d5;
+      font-size:18px;
+    }
+
+    .timeline{
+      position:relative;
+      margin-top:40px;
+      padding-left:30px;
+      border-left:3px solid #00fff2;
+    }
+
+    .timeline-item{
+      margin-bottom:40px;
+      position:relative;
+    }
+
+    .timeline-item::before{
+      content:'';
+      position:absolute;
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      background:#ff00ea;
+      left:-40px;
+      top:5px;
+      box-shadow:0 0 15px #ff00ea;
+    }
+
+    .timeline-item h3{
+      color:#00fff2;
+      margin-bottom:8px;
+    }
+
+    .timeline-item p{
+      color:#d0d0d0;
+      line-height:1.8;
+    }
+
+    .contact-box{
+      max-width:800px;
+      margin:auto;
+      text-align:center;
+      background:rgba(255,255,255,0.05);
+      padding:50px;
+      border-radius:30px;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .contact-box h3{
+      font-size:36px;
+      color:#00fff2;
+      margin-bottom:20px;
+    }
+
+    .contact-box p{
+      color:#d5d5d5;
+      line-height:1.8;
+      margin-bottom:25px;
+    }
+
+    footer{
+      text-align:center;
+      padding:25px;
+      border-top:1px solid rgba(255,255,255,0.08);
+      color:#bcbcbc;
+      background:#070b13;
+    }
+
+    @media(max-width:900px){
+      .hero{
+        flex-direction:column;
+      }
+
+      .hero-text h1{
+        font-size:42px;
+      }
+
+      nav{
+        flex-direction:column;
+        gap:15px;
+      }
+
+      nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">Rakesh Jain</div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home">
+    <div class="hero">
+
+      <div class="hero-text">
+        <h1>Hello, I'm <span>Rakesh Jain</span></h1>
+        <h2>Assistant Professor | Electronics & Communication Engineer | Innovator</h2>
+
+        <p>
+          Passionate educator, researcher, inventor, and technical content creator from GITS Udaipur.
+          I specialize in electronics innovation, embedded systems, IoT projects, technical writing,
+          patent development, and engineering education.
+        </p>
+
+        <div class="btns">
+          <a href="#projects" class="btn primary">View Projects</a>
+          <a href="#contact" class="btn secondary">Hire Me</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="profile-box">
+          <div class="profile-content">
+            <h3>ECE Expert</h3>
+            <p>
+              Assistant Professor<br>
+              GITS, Udaipur<br><br>
+              Researcher • Inventor • Mentor
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about">
+
+    <div class="section-title">
+      <h2>About Me</h2>
+      <p>Professional Summary</p>
+    </div>
+
+    <div class="card">
+      <p>
+        I am Rakesh Jain, Assistant Professor in the Department of Electronics and Communication Engineering at GITS Udaipur.
+        I have strong expertise in embedded systems, IoT, Arduino, communication systems, and electronics innovation.
+        My work focuses on developing practical engineering solutions and creating impactful technical content for students,
+        industries, and researchers.
+        <br><br>
+        I have contributed to patents, copyrights, design innovations, editorial writing, and engineering magazines.
+        My technical lecture videos and innovative projects have been published globally through EFY platforms.
+      </p>
+    </div>
+
+    <div class="stats">
+
+      <div class="stat-box">
+        <h3>31</h3>
+        <p>Copyrights</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>10</h3>
+        <p>Design Patents</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>4</h3>
+        <p>Utility Patents</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>20+</h3>
+        <p>EFY Gadget Articles</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>10+</h3>
+        <p>Editorial Articles</p>
+      </div>
+
+      <div class="stat-box">
+        <h3>3</h3>
+        <p>Global EFY Video Lectures</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+
+    <div class="section-title">
+      <h2>Skills & Expertise</h2>
+      <p>Technical and Professional Skills</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Embedded Systems</h3>
+        <p>
+          Arduino, ESP8266, sensors interfacing, automation systems, robotics, IoT and real-time hardware projects.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Communication Engineering</h3>
+        <p>
+          Analog and digital communication, modulation techniques, transmission systems and signal analysis.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Research & Innovation</h3>
+        <p>
+          Patent writing, copyright filing, product innovation and engineering research documentation.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Technical Writing</h3>
+        <p>
+          Editorial articles, engineering magazine writing, project documentation and educational content creation.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Teaching & Mentorship</h3>
+        <p>
+          Guiding students in electronics, communication systems, IoT and project development.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Content Creation</h3>
+        <p>
+          Video lectures, project tutorials, practical demonstrations and global educational publications.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+
+    <div class="section-title">
+      <h2>Highlighted Projects</h2>
+      <p>Innovation and Engineering Solutions</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Smart IoT Systems</h3>
+        <p>
+          Developed IoT-based monitoring and automation systems using Arduino and ESP modules.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Fingerprint Voting System</h3>
+        <p>
+          Designed secure biometric voting solution using Arduino and fingerprint sensor integration.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Line Follower Robot</h3>
+        <p>
+          Built intelligent robotics systems using IR sensors, motor drivers and embedded control.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Medical Automation Projects</h3>
+        <p>
+          Developed healthcare-related electronic systems using sensors and automation technologies.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Communication System Simulations</h3>
+        <p>
+          Simulation and analysis of modulation systems, FM noise systems and transmission lines.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Educational Electronics Kits</h3>
+        <p>
+          Designed student-friendly electronics learning models and practical demonstration kits.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="achievements">
+
+    <div class="section-title">
+      <h2>Achievements & Publications</h2>
+      <p>Career Highlights</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <h3>31 Copyright Registrations</h3>
+        <p>
+          Successfully registered multiple technical and innovative engineering works.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>10 Design Patents</h3>
+        <p>
+          Developed innovative electronic and product designs focused on practical engineering applications.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>4 Utility Patents</h3>
+        <p>
+          Filed utility patents for innovative technical solutions and engineering products.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>20+ EFY Magazine Gadget Articles</h3>
+        <p>
+          Published electronics and gadget-related technical articles in EFY magazine platforms.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Editorial Articles</h3>
+        <p>
+          Published social and technical editorial articles in Rajasthan Patrika, Dainik Bhaskar and other newspapers.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Global EFY Lecture Videos</h3>
+        <p>
+          Published engineering educational lecture videos for global audiences through EFY platforms.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+
+    <div class="section-title">
+      <h2>Contact Me</h2>
+      <p>Let's Connect for Opportunities & Collaborations</p>
+    </div>
+
+    <div class="contact-box">
+      <h3>Open for Research, Teaching & Technical Projects</h3>
+
+      <p>
+        Available for collaborations, technical consultations, innovation projects,
+        workshops, mentoring and engineering content creation.
+      </p>
+
+      <div class="btns" style="justify-content:center;">
+        <a href="mailto:yourmail@example.com" class="btn primary">Email Me</a>
+        <a href="#home" class="btn secondary">Back to Top</a>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Rakesh Jain | Assistant Professor - ECE | GITS Udaipur
+  </footer>
+
+</body>
+</html>
